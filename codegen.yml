@@ -1,0 +1,12 @@
+schema: http://localhost:3000/api/graphql
+documents: './app/**/*.tsx'
+generates:
+  ./lib/graphql-types.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+      - typescript-react-apollo
+    config:
+      withHooks: true
+      withComponent: false
+      withHOC: false

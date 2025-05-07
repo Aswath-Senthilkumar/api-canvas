@@ -1,0 +1,112 @@
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { useFirebase } from "@/lib/firebase/firebase-provider"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { AlertCircle } from "lucide-react"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+
+interface SignUpFormProps {
+  onSuccess: () => void
+}
+
+export function SignUpForm({ onSuccess }: SignUpFormProps) {
+  const { signUp } = useFirebase()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.")
+      setLoading(false)
+      return
+    }
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.")
+      setLoading(false)
+      return
+    }
+
+    try {
+      await signUp(email, password)
+      onSuccess()
+    } catch (error: any) {
+      setError(getErrorMessage(error))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const getErrorMessage = (error: any): string => {
+    const errorCode = error.code
+    switch (errorCode) {
+      case "auth/email-already-in-use":
+        return "This email is already in use."
+      case "auth/invalid-email":
+        return "Invalid email address."
+      case "auth/weak-password":
+        return "Password is too weak."
+      default:
+        return "An error occurred. Please try again."
+    }
+  }
+
+  return (
+    <div className="space-y-4 py-2">
+      {error && (
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password">Password</Label>
+          <Input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="confirm-password">Confirm Password</Label>
+          <Input
+            id="confirm-password"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+        </div>
+        <Button type="submit" className="w-full" disabled={loading}>
+          {loading ? "Creating account..." : "Create Account"}
+        </Button>
+      </form>
+    </div>
+  )
+}

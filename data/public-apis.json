@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Cat Facts",
+    "description": "Daily cat facts",
+    "category": "Animals",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://alexwohlbruck.github.io/cat-facts/"
+  },
+  {
+    "name": "Dog API",
+    "description": "Pictures of dogs from Tumblr",
+    "category": "Animals",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://dog.ceo/dog-api/"
+  },
+  {
+    "name": "IUCN",
+    "description": "IUCN Red List of Threatened Species",
+    "category": "Animals",
+    "auth": "apiKey",
+    "https": false,
+    "cors": "no",
+    "link": "http://apiv3.iucnredlist.org/api/v3/docs"
+  },
+  {
+    "name": "Petfinder",
+    "description": "Adoption",
+    "category": "Animals",
+    "auth": "OAuth",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.petfinder.com/developers/"
+  },
+  {
+    "name": "Shibe.Online",
+    "description": "Pictures of Shiba Inu, cats or birds",
+    "category": "Animals",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://shibe.online/"
+  },
+  {
+    "name": "Bored",
+    "description": "Find random activities to fight boredom",
+    "category": "Entertainment",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.boredapi.com/"
+  },
+  {
+    "name": "Deck of Cards",
+    "description": "Deck of Cards",
+    "category": "Entertainment",
+    "auth": "",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://deckofcardsapi.com/"
+  },
+  {
+    "name": "Open Brewery DB",
+    "description": "Breweries, Cideries and Craft Beer Bottle Shops",
+    "category": "Food & Drink",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.openbrewerydb.org/"
+  },
+  {
+    "name": "Open Food Facts",
+    "description": "Food Products Database",
+    "category": "Food & Drink",
+    "auth": "",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://world.openfoodfacts.org/data"
+  },
+  {
+    "name": "Spoonacular",
+    "description": "Recipes, Food Products, and Meal Planning",
+    "category": "Food & Drink",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://spoonacular.com/food-api"
+  },
+  {
+    "name": "Cocktail DB",
+    "description": "Cocktail Recipes",
+    "category": "Food & Drink",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.thecocktaildb.com/api.php"
+  },
+  {
+    "name": "REST Countries",
+    "description": "Get information about countries via a RESTful API",
+    "category": "Geography",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://restcountries.com"
+  },
+  {
+    "name": "OpenWeather",
+    "description": "Weather",
+    "category": "Weather",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://openweathermap.org/api"
+  },
+  {
+    "name": "WeatherAPI",
+    "description": "Weather API with other stuff like Astronomy and Geolocation API",
+    "category": "Weather",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.weatherapi.com/"
+  },
+  {
+    "name": "Weatherbit",
+    "description": "Weather",
+    "category": "Weather",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://www.weatherbit.io/api"
+  },
+  {
+    "name": "CoinGecko",
+    "description": "Cryptocurrency Price, Market, and Developer/Social Data",
+    "category": "Cryptocurrency",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.coingecko.com/api/documentation"
+  },
+  {
+    "name": "CoinLore",
+    "description": "Cryptocurrencies prices, volume and more",
+    "category": "Cryptocurrency",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.coinlore.com/cryptocurrency-data-api"
+  },
+  {
+    "name": "CoinMarketCap",
+    "description": "Cryptocurrencies Prices",
+    "category": "Cryptocurrency",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://coinmarketcap.com/api/"
+  },
+  {
+    "name": "Unsplash",
+    "description": "Photography",
+    "category": "Photography",
+    "auth": "OAuth",
+    "https": true,
+    "cors": "yes",
+    "link": "https://unsplash.com/developers"
+  },
+  {
+    "name": "Pexels",
+    "description": "Free Stock Photos and Videos",
+    "category": "Photography",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://www.pexels.com/api/"
+  },
+  {
+    "name": "NASA",
+    "description": "NASA data, including imagery",
+    "category": "Science",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "yes",
+    "link": "https://api.nasa.gov"
+  },
+  {
+    "name": "SpaceX",
+    "description": "Company, vehicle, launchpad and launch data",
+    "category": "Science",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://github.com/r-spacex/SpaceX-API"
+  },
+  {
+    "name": "SWAPI",
+    "description": "Star Wars Information",
+    "category": "Entertainment",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://swapi.dev/"
+  },
+  {
+    "name": "PokeAPI",
+    "description": "Pokemon Information",
+    "category": "Entertainment",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://pokeapi.co/"
+  },
+  {
+    "name": "Marvel",
+    "description": "Marvel Comics",
+    "category": "Entertainment",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://developer.marvel.com/"
+  },
+  {
+    "name": "Open Library",
+    "description": "Books, book covers and related data",
+    "category": "Books",
+    "auth": "",
+    "https": true,
+    "cors": "yes",
+    "link": "https://openlibrary.org/developers/api"
+  },
+  {
+    "name": "Google Books",
+    "description": "Books",
+    "category": "Books",
+    "auth": "OAuth",
+    "https": true,
+    "cors": "yes",
+    "link": "https://developers.google.com/books/"
+  },
+  {
+    "name": "New York Times Books",
+    "description": "Book reviews and The New York Times bestsellers lists",
+    "category": "Books",
+    "auth": "apiKey",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://developer.nytimes.com/docs/books-product/1/overview"
+  },
+  {
+    "name": "Spotify",
+    "description": "Music",
+    "category": "Music",
+    "auth": "OAuth",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://developer.spotify.com/documentation/web-api/"
+  },
+  {
+    "name": "Deezer",
+    "description": "Music",
+    "category": "Music",
+    "auth": "OAuth",
+    "https": true,
+    "cors": "unknown",
+    "link": "https://developers.deezer.com/api"
+  }
+]
