@@ -12,6 +12,21 @@ export const metadata: Metadata = {
   title: "API Canvas - Public API Explorer",
   description:
     "Explore and discover public APIs with a clean, searchable interface",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    other: [
+      { rel: "icon", url: "/icon-192.png" },
+      { rel: "icon", url: "/icon-256.png" },
+      { rel: "icon", url: "/icon-48.png" },
+      { rel: "icon", url: "/icon-96.png" },
+      { rel: "icon", url: "/icon-144.png" },
+    ],
+  },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
