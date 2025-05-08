@@ -1,18 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@apollo/client";
 import { gql } from "@apollo/client";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, Filter } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Card,
@@ -26,7 +19,7 @@ import { AdvancedFilter } from "@/components/advanced-filter";
 import { PaginationControls } from "@/components/pagination-controls";
 
 // Number of items per page
-const ITEMS_PER_PAGE = 9;
+const ITEMS_PER_PAGE = 12;
 
 // GraphQL queries
 const GET_ALL_APIS = gql`
@@ -108,6 +101,9 @@ function HomePage() {
     cors: [],
     https: [],
   });
+  const [categorySearchTerm, setCategorySearchTerm] = useState("");
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+  const categoryDropdownRef = useRef<HTMLDivElement>(null);
 
   // Reset page when tab, search term, or category changes
   useEffect(() => {
@@ -162,6 +158,30 @@ function HomePage() {
       skip: !selectedCategory || activeTab !== "category",
     }
   );
+
+  // Filter categories based on search term
+  const filteredCategories = categoriesData?.categories
+    ? categoriesData.categories.filter((category: string) =>
+        category.toLowerCase().includes(categorySearchTerm.toLowerCase())
+      )
+    : [];
+
+  // Handle clicking outside the dropdown to close it
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        categoryDropdownRef.current &&
+        !categoryDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowCategoryDropdown(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [categoryDropdownRef]);
 
   const handleCategoryChange = (value: string) => {
     setSelectedCategory(value);
@@ -294,8 +314,8 @@ function HomePage() {
           onValueChange={setActiveTab}
           className="w-full max-w-3xl"
         >
-          <div className="flex justify-between items-center mb-4">
-            <TabsList>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 gap-3">
+            <TabsList className="w-full sm:w-auto">
               <TabsTrigger value="all">All APIs</TabsTrigger>
               <TabsTrigger value="search" disabled={!debouncedSearchTerm}>
                 Search Results
@@ -305,23 +325,92 @@ function HomePage() {
               </TabsTrigger>
             </TabsList>
 
-            <div className="flex items-center">
-              <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
-              <Select
-                value={selectedCategory}
-                onValueChange={handleCategoryChange}
+            <div
+              className="flex items-center relative self-start sm:self-auto"
+              ref={categoryDropdownRef}
+            >
+              <Filter className="mr-2 h-4 w-4 text-muted-foreground hidden sm:block" />
+              <button
+                onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+                className="flex items-center justify-between w-[180px] rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
               >
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Select category" />
-                </SelectTrigger>
-                <SelectContent>
-                  {categoriesData?.categories.map((category: string) => (
-                    <SelectItem key={category} value={category}>
-                      {category}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <span className="truncate">
+                  {selectedCategory || "Select category"}
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 opacity-50"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              {showCategoryDropdown && (
+                <div className="absolute left-0 sm:right-0 sm:left-auto top-full z-10 mt-1 w-[280px] max-w-[90vw] rounded-md border bg-popover p-0 text-popover-foreground shadow-md">
+                  <div className="p-2">
+                    <div className="relative">
+                      <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        type="text"
+                        placeholder="Search categories..."
+                        className="pl-8"
+                        value={categorySearchTerm}
+                        onChange={(e) => setCategorySearchTerm(e.target.value)}
+                        autoFocus
+                      />
+                    </div>
+                  </div>
+                  <div className="max-h-[300px] overflow-auto p-1">
+                    {filteredCategories.length === 0 ? (
+                      <div className="py-6 text-center text-sm">
+                        No categories found
+                      </div>
+                    ) : (
+                      filteredCategories.map((category: string) => (
+                        <button
+                          key={category}
+                          className={`relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none hover:bg-accent hover:text-accent-foreground ${
+                            selectedCategory === category
+                              ? "bg-accent text-accent-foreground"
+                              : ""
+                          }`}
+                          onClick={() => {
+                            handleCategoryChange(category);
+                            setShowCategoryDropdown(false);
+                            setCategorySearchTerm("");
+                          }}
+                        >
+                          {selectedCategory === category && (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="absolute left-2 h-4 w-4"
+                            >
+                              <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                          )}
+                          {category}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -353,9 +442,9 @@ function HomePage() {
 function ApiList({ data, loading }: { data: any[]; loading: boolean }) {
   if (loading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[...Array(6)].map((_, i) => (
-          <Card key={i} className="overflow-hidden">
+          <Card key={i} className="overflow-hidden h-[320px]">
             <CardHeader className="pb-2">
               <Skeleton className="h-6 w-3/4 mb-2" />
               <Skeleton className="h-4 w-1/2" />
@@ -363,8 +452,8 @@ function ApiList({ data, loading }: { data: any[]; loading: boolean }) {
             <CardContent>
               <Skeleton className="h-20 w-full" />
             </CardContent>
-            <CardFooter>
-              <Skeleton className="h-8 w-full" />
+            <CardFooter className="border-t pt-4 mt-auto">
+              <Skeleton className="h-[112px] w-full" />
             </CardFooter>
           </Card>
         ))}
@@ -381,7 +470,7 @@ function ApiList({ data, loading }: { data: any[]; loading: boolean }) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {data.map((api, index) => (
         <ApiCard key={index} api={api} />
       ))}
