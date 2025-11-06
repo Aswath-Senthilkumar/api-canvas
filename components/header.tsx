@@ -71,7 +71,7 @@ export function Header() {
               Sign In
             </Button>
           )}
-
+          {/* Filler */}
           {/* <Button variant="ghost" size="sm" className="h-9" asChild>
             <a
               href="https://github.com/public-apis/public-apis"
