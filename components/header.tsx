@@ -72,7 +72,7 @@ export function Header() {
             </Button>
           )}
 
-          <Button variant="ghost" size="sm" className="h-9" asChild>
+          {/* <Button variant="ghost" size="sm" className="h-9" asChild>
             <a
               href="https://github.com/public-apis/public-apis"
               target="_blank"
@@ -82,7 +82,7 @@ export function Header() {
               <Github className="h-4 w-4" />
               <span className="hidden sm:inline">Data Source</span>
             </a>
-          </Button>
+          </Button> */}
         </nav>
       </div>
 
