@@ -3,6 +3,10 @@ import { startServerAndCreateNextHandler } from "@as-integrations/next"
 import { gql } from "graphql-tag"
 import publicApis from "@/data/full-public-apis.json"
 
+// Force dynamic rendering to prevent bundling issues
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+
 // Define GraphQL schema with enhanced types and pagination
 const typeDefs = gql`
   type API {

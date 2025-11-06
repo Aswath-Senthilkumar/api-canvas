@@ -1,5 +1,8 @@
 "use client";
 
+// Force dynamic rendering to prevent build-time SSR issues
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@apollo/client";
 import { gql } from "@apollo/client";
@@ -91,6 +94,7 @@ export default function Home() {
 }
 
 function HomePage() {
+  const [mounted, setMounted] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [activeTab, setActiveTab] = useState("all");
@@ -104,6 +108,23 @@ function HomePage() {
   const [categorySearchTerm, setCategorySearchTerm] = useState("");
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
   const categoryDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <main className="container mx-auto px-4 py-8">
+        <div className="flex flex-col items-center mb-12">
+          <h1 className="text-4xl font-bold mb-2 text-center">API Canvas</h1>
+          <p className="text-xl text-muted-foreground mb-8 text-center">
+            Loading...
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   // Reset page when tab, search term, or category changes
   useEffect(() => {
@@ -133,10 +154,13 @@ function HomePage() {
     variables: {
       pagination: paginationVariables,
     },
+    skip: typeof window === "undefined",
   });
 
   // Get categories
-  const { data: categoriesData } = useQuery(GET_CATEGORIES);
+  const { data: categoriesData } = useQuery(GET_CATEGORIES, {
+    skip: typeof window === "undefined",
+  });
 
   // Search APIs
   const { data: searchData, loading: searchLoading } = useQuery(SEARCH_API, {
@@ -144,7 +168,7 @@ function HomePage() {
       name: debouncedSearchTerm,
       pagination: paginationVariables,
     },
-    skip: !debouncedSearchTerm || activeTab !== "search",
+    skip: !debouncedSearchTerm || activeTab !== "search" || typeof window === "undefined",
   });
 
   // Filter APIs by category
@@ -155,7 +179,7 @@ function HomePage() {
         category: selectedCategory,
         pagination: paginationVariables,
       },
-      skip: !selectedCategory || activeTab !== "category",
+      skip: !selectedCategory || activeTab !== "category" || typeof window === "undefined",
     }
   );
 
