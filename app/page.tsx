@@ -1,11 +1,10 @@
 "use client";
 
 // Force dynamic rendering to prevent build-time SSR issues
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 import { useState, useEffect, useRef } from "react";
-import { useQuery } from "@apollo/client";
-import { gql } from "@apollo/client";
+import { useQuery, gql } from "@apollo/client";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, Filter } from "lucide-react";
@@ -85,29 +84,9 @@ const GET_CATEGORIES = gql`
   }
 `;
 
-export default function Home() {
-  return (
-    <ApolloWrapper>
-      <HomePage />
-    </ApolloWrapper>
-  );
-}
-
-function HomePage() {
+// Client-only component to prevent SSR issues
+function ClientHome() {
   const [mounted, setMounted] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [activeTab, setActiveTab] = useState("all");
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [filters, setFilters] = useState<Record<string, string[]>>({
-    auth: [],
-    cors: [],
-    https: [],
-  });
-  const [categorySearchTerm, setCategorySearchTerm] = useState("");
-  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
-  const categoryDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -125,6 +104,32 @@ function HomePage() {
       </main>
     );
   }
+
+  return (
+    <ApolloWrapper>
+      <HomePage />
+    </ApolloWrapper>
+  );
+}
+
+export default function Home() {
+  return <ClientHome />;
+}
+
+function HomePage() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<Record<string, string[]>>({
+    auth: [],
+    cors: [],
+    https: [],
+  });
+  const [categorySearchTerm, setCategorySearchTerm] = useState("");
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+  const categoryDropdownRef = useRef<HTMLDivElement>(null);
 
   // Reset page when tab, search term, or category changes
   useEffect(() => {
@@ -154,13 +159,10 @@ function HomePage() {
     variables: {
       pagination: paginationVariables,
     },
-    skip: typeof window === "undefined",
   });
 
   // Get categories
-  const { data: categoriesData } = useQuery(GET_CATEGORIES, {
-    skip: typeof window === "undefined",
-  });
+  const { data: categoriesData } = useQuery(GET_CATEGORIES);
 
   // Search APIs
   const { data: searchData, loading: searchLoading } = useQuery(SEARCH_API, {
@@ -168,7 +170,7 @@ function HomePage() {
       name: debouncedSearchTerm,
       pagination: paginationVariables,
     },
-    skip: !debouncedSearchTerm || activeTab !== "search" || typeof window === "undefined",
+    skip: !debouncedSearchTerm || activeTab !== "search",
   });
 
   // Filter APIs by category
@@ -179,7 +181,7 @@ function HomePage() {
         category: selectedCategory,
         pagination: paginationVariables,
       },
-      skip: !selectedCategory || activeTab !== "category" || typeof window === "undefined",
+      skip: !selectedCategory || activeTab !== "category",
     }
   );
 

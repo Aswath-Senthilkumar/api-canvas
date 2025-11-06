@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@apollo/client": "latest",
+    "@apollo/client": "^3.13.8",
     "@apollo/server": "latest",
     "@as-integrations/next": "latest",
     "@hookform/resolvers": "^3.9.1",
