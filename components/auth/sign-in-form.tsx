@@ -52,6 +52,13 @@ export function SignInForm({ onSuccess }: SignInFormProps) {
 
   const getErrorMessage = (error: any): string => {
     const errorCode = error.code
+    const errorMessage = error.message || ""
+    
+    // Check if Firebase is not initialized
+    if (errorMessage.includes("Firebase") && errorMessage.includes("not initialized")) {
+      return "Firebase is not configured. Please check your environment variables."
+    }
+    
     switch (errorCode) {
       case "auth/invalid-email":
         return "Invalid email address."
@@ -60,8 +67,12 @@ export function SignInForm({ onSuccess }: SignInFormProps) {
       case "auth/user-not-found":
       case "auth/wrong-password":
         return "Invalid email or password."
+      case "auth/network-request-failed":
+        return "Network error. Please check your internet connection."
+      case "auth/too-many-requests":
+        return "Too many failed attempts. Please try again later."
       default:
-        return "An error occurred. Please try again."
+        return errorMessage || "An error occurred. Please try again."
     }
   }
 

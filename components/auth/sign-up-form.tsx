@@ -51,6 +51,13 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
 
   const getErrorMessage = (error: any): string => {
     const errorCode = error.code
+    const errorMessage = error.message || ""
+    
+    // Check if Firebase is not initialized
+    if (errorMessage.includes("Firebase") && errorMessage.includes("not initialized")) {
+      return "Firebase is not configured. Please check your environment variables."
+    }
+    
     switch (errorCode) {
       case "auth/email-already-in-use":
         return "This email is already in use."
@@ -58,8 +65,12 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
         return "Invalid email address."
       case "auth/weak-password":
         return "Password is too weak."
+      case "auth/network-request-failed":
+        return "Network error. Please check your internet connection."
+      case "auth/too-many-requests":
+        return "Too many failed attempts. Please try again later."
       default:
-        return "An error occurred. Please try again."
+        return errorMessage || "An error occurred. Please try again."
     }
   }
 

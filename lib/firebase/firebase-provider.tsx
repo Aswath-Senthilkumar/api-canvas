@@ -17,10 +17,30 @@ import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, arrayRemove }
 import { firebaseConfig } from "./firebase-config"
 
 // Initialize Firebase
-const app = typeof window !== "undefined" ? initializeApp(firebaseConfig) : null
-const auth = typeof window !== "undefined" ? getAuth(app) : null
-const db = typeof window !== "undefined" ? getFirestore(app) : null
-const googleProvider = typeof window !== "undefined" ? new GoogleAuthProvider() : null
+let app: any = null
+let auth: any = null
+let db: any = null
+let googleProvider: any = null
+
+if (typeof window !== "undefined") {
+  try {
+    // Check if Firebase config is valid
+    if (
+      firebaseConfig.apiKey &&
+      firebaseConfig.authDomain &&
+      firebaseConfig.projectId
+    ) {
+      app = initializeApp(firebaseConfig)
+      auth = getAuth(app)
+      db = getFirestore(app)
+      googleProvider = new GoogleAuthProvider()
+    } else {
+      console.warn("Firebase configuration is incomplete. Please check your environment variables.")
+    }
+  } catch (error) {
+    console.error("Error initializing Firebase:", error)
+  }
+}
 
 // Types
 type FavoriteAPI = {
@@ -173,11 +193,21 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       const isAlreadyFavorite = favorites.some((fav) => fav.name === api.name)
 
       if (!isAlreadyFavorite) {
+        // Create a normalized API object to ensure consistent structure
+        const normalizedApi: FavoriteAPI = {
+          name: api.name,
+          description: api.description || "",
+          category: api.category || "",
+          link: api.link || "",
+        }
+
+        // Use arrayUnion which works well for adding
         await updateDoc(userDocRef, {
-          favorites: arrayUnion(api),
+          favorites: arrayUnion(normalizedApi),
         })
 
-        setFavorites((prev) => [...prev, api])
+        // Update local state
+        setFavorites((prev) => [...prev, normalizedApi])
       }
     } catch (error) {
       console.error("Error adding favorite:", error)
@@ -192,15 +222,31 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     try {
       const userDocRef = doc(db, "users", user.uid)
 
-      // Find the API to remove
-      const apiToRemove = favorites.find((fav) => fav.name === apiName)
+      // Get current favorites from Firestore to ensure we have the exact object
+      const userDoc = await getDoc(userDocRef)
+      const currentFavorites = userDoc.exists() ? (userDoc.data().favorites || []) : []
+
+      // Find the exact API object to remove (Firestore arrayRemove requires exact match)
+      const apiToRemove = currentFavorites.find((fav: FavoriteAPI) => fav.name === apiName)
 
       if (apiToRemove) {
+        // Use arrayRemove with the exact object from Firestore
         await updateDoc(userDocRef, {
           favorites: arrayRemove(apiToRemove),
         })
 
+        // Update local state
         setFavorites((prev) => prev.filter((fav) => fav.name !== apiName))
+      } else {
+        // Fallback: if exact match not found, replace entire array
+        const updatedFavorites = currentFavorites.filter(
+          (fav: FavoriteAPI) => fav.name !== apiName
+        )
+        await updateDoc(userDocRef, {
+          favorites: updatedFavorites,
+        })
+
+        setFavorites(updatedFavorites)
       }
     } catch (error) {
       console.error("Error removing favorite:", error)
